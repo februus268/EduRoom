@@ -1,0 +1,152 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Lịch Tuần{% endblock %}
+
+{% block content %}
+<div class="space-y-6 max-w-7xl mx-auto">
+    
+    <!-- Page Header & Week Navigator -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Thời khóa biểu tuần</h1>
+            <p class="text-sm text-slate-500 mt-0.5">
+                Tuần {{ week_number }} (Từ {{ monday|date:"d/m/Y" }} đến {{ saturday|date:"d/m/Y" }})
+            </p>
+        </div>
+
+        <!-- Week Navigator Buttons -->
+        <div class="flex items-center space-x-2">
+            <a href="?week_offset={{ week_offset|add:'-1' }}&filter_type={{ filter_type }}{% if selected_room %}&room_id={{ selected_room.id }}{% endif %}{% if selected_teacher %}&teacher_id={{ selected_teacher.id }}{% endif %}" 
+               class="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold rounded-xl shadow-2xs transition-colors">
+                ← Tuần trước
+            </a>
+            <a href="?week_offset=0&filter_type={{ filter_type }}{% if selected_room %}&room_id={{ selected_room.id }}{% endif %}{% if selected_teacher %}&teacher_id={{ selected_teacher.id }}{% endif %}" 
+               class="px-3.5 py-2 bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold rounded-xl transition-colors">
+                Tuần hiện tại
+            </a>
+            <a href="?week_offset={{ week_offset|add:'1' }}&filter_type={{ filter_type }}{% if selected_room %}&room_id={{ selected_room.id }}{% endif %}{% if selected_teacher %}&teacher_id={{ selected_teacher.id }}{% endif %}" 
+               class="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold rounded-xl shadow-2xs transition-colors">
+                Tuần sau →
+            </a>
+        </div>
+    </div>
+
+    <!-- Filter Bar (By Room vs By Teacher) -->
+    <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs">
+        <form method="GET" action="" class="flex flex-wrap items-center gap-4">
+            <input type="hidden" name="week_offset" value="{{ week_offset }}">
+
+            <!-- Mode Radio Tabs -->
+            <div class="inline-flex p-1 bg-slate-100 rounded-2xl">
+                <a href="?week_offset={{ week_offset }}&filter_type=room" 
+                   class="px-4 py-1.5 rounded-xl text-xs font-bold transition-all {% if filter_type == 'room' %}bg-white text-brand-700 shadow-xs{% else %}text-slate-600 hover:text-slate-900{% endif %}">
+                    Theo Phòng học
+                </a>
+                <a href="?week_offset={{ week_offset }}&filter_type=teacher" 
+                   class="px-4 py-1.5 rounded-xl text-xs font-bold transition-all {% if filter_type == 'teacher' %}bg-white text-brand-700 shadow-xs{% else %}text-slate-600 hover:text-slate-900{% endif %}">
+                    Theo Giáo viên
+                </a>
+            </div>
+
+            <!-- Target Selector -->
+            {% if filter_type == 'room' %}
+            <div class="flex items-center space-x-2 flex-1 min-w-[220px]">
+                <label for="room-select" class="text-xs font-bold text-slate-700 flex-shrink-0">Chọn phòng:</label>
+                <select name="room_id" id="room-select" onchange="this.form.submit()"
+                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white transition-all">
+                    {% for r in rooms %}
+                    <option value="{{ r.id }}" {% if selected_room.id == r.id %}selected{% endif %}>
+                        {{ r.name }} ({{ r.building }} - Tầng {{ r.floor }} • {{ r.capacity }} chỗ)
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% else %}
+            <div class="flex items-center space-x-2 flex-1 min-w-[220px]">
+                <label for="teacher-select" class="text-xs font-bold text-slate-700 flex-shrink-0">Chọn giáo viên:</label>
+                <select name="teacher_id" id="teacher-select" onchange="this.form.submit()"
+                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white transition-all">
+                    {% for t in teachers %}
+                    <option value="{{ t.id }}" {% if selected_teacher.id == t.id %}selected{% endif %}>
+                        {{ t.get_full_name|default:t.username }} ({{ t.profile.department|default:"Tổ bộ môn" }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+        </form>
+    </div>
+
+    <!-- Timetable Grid -->
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full border-collapse">
+                <thead>
+                    <tr class="bg-slate-50/80 border-b border-slate-200/80 text-xs font-bold text-slate-600">
+                        <th class="py-3.5 px-4 text-center w-24 border-r border-slate-100">Tiết</th>
+                        {% for day in week_days %}
+                        <th class="py-3.5 px-4 text-center min-w-[150px] {% if day.is_today %}bg-brand-50/60 text-brand-900{% endif %}">
+                            <span class="block">{{ day.label }}</span>
+                            <span class="block text-[11px] font-normal text-slate-400 mt-0.5">{{ day.date|date:"d/m/Y" }}</span>
+                        </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs">
+                    {% for row in timetable_rows %}
+                    <!-- Session Divider when entering afternoon -->
+                    {% if row.period == 6 %}
+                    <tr class="bg-amber-50/40">
+                        <td colspan="7" class="py-2 px-4 text-center font-bold text-[11px] uppercase tracking-wider text-amber-800 border-y border-amber-100">
+                            🌤 Buổi Chiều (Tiết 6 - 10)
+                        </td>
+                    </tr>
+                    {% endif %}
+                    <tr class="hover:bg-slate-50/50 transition-colors">
+                        <!-- Period Label -->
+                        <td class="py-3 px-3 text-center font-bold text-slate-700 bg-slate-50/40 border-r border-slate-100">
+                            Tiết {{ row.session_period }}
+                            <span class="block text-[10px] text-slate-400 font-normal">({{ row.session }})</span>
+                        </td>
+
+                        <!-- 6 Day Cells -->
+                        {% for cell in row.cells %}
+                        <td class="p-2 border-r border-slate-100/60 align-top h-20 min-w-[140px]">
+                            {% if cell.booking %}
+                            <div class="h-full p-2.5 rounded-2xl border transition-all flex flex-col justify-between 
+                                {% if cell.booking.teacher == user %}
+                                    bg-emerald-50 border-emerald-200 text-emerald-900
+                                {% else %}
+                                    bg-indigo-50 border-indigo-200 text-indigo-900
+                                {% endif %}">
+                                <div>
+                                    <div class="font-extrabold truncate">
+                                        {% if filter_type == 'room' %}
+                                            {{ cell.booking.teacher.get_full_name|default:cell.booking.teacher.username }}
+                                        {% else %}
+                                            {{ cell.booking.room.name }}
+                                        {% endif %}
+                                    </div>
+                                    <div class="text-[11px] text-slate-600 truncate mt-0.5">
+                                        {{ cell.booking.subject|default:"Giảng dạy" }} {% if cell.booking.class_name %}- {{ cell.booking.class_name }}{% endif %}
+                                    </div>
+                                </div>
+                                <div class="text-[10px] font-semibold text-slate-400 mt-1">
+                                    {{ cell.booking.student_count }} HS
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="h-full flex items-center justify-center text-slate-300 font-medium text-xs">
+                                -
+                            </div>
+                            {% endif %}
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

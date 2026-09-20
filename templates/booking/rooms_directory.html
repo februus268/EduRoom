@@ -1,0 +1,267 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Danh Sách Phòng Học{% endblock %}
+
+{% block content %}
+<div class="space-y-6 max-w-7xl mx-auto" x-data="{
+    addRoomModal: false,
+    maintenanceModal: false,
+    selectedRoomId: null,
+    selectedRoomName: '',
+    openMaintenance(id, name) {
+        this.selectedRoomId = id;
+        this.selectedRoomName = name;
+        this.maintenanceModal = true;
+    }
+}">
+
+    <!-- Page Header & Action CTA (Stitch Top Header) -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Danh sách phòng học</h1>
+            <p class="text-sm text-slate-500 mt-0.5">Quản lý thông tin và trạng thái phòng học</p>
+        </div>
+        {% if is_admin_or_staff %}
+        <button type="button" @click="addRoomModal = true" 
+                class="inline-flex items-center space-x-2 px-4 py-2.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold rounded-xl shadow-xs transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            <span>+ Thêm phòng học</span>
+        </button>
+        {% endif %}
+    </div>
+
+    <!-- Filter Bar Card (Stitch Design) -->
+    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs">
+        <form method="GET" action="" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+            
+            <!-- Tìm kiếm (4 cols) -->
+            <div class="lg:col-span-4 space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700">Tìm kiếm</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                    </span>
+                    <input type="text" name="search" value="{{ search_query }}" placeholder="Tên phòng, mã phòng..." 
+                           class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white transition-all">
+                </div>
+            </div>
+
+            <!-- Sức chứa (2 cols) -->
+            <div class="lg:col-span-2 space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700">Sức chứa</label>
+                <select name="capacity" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white transition-all">
+                    <option value="">Tất cả</option>
+                    <option value="small" {% if capacity_filter == 'small' %}selected{% endif %}>Dưới 40 chỗ</option>
+                    <option value="medium" {% if capacity_filter == 'medium' %}selected{% endif %}>40 - 50 chỗ</option>
+                    <option value="large" {% if capacity_filter == 'large' %}selected{% endif %}>Trên 50 chỗ</option>
+                </select>
+            </div>
+
+            <!-- Vị trí (Tầng) (2 cols) -->
+            <div class="lg:col-span-2 space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700">Vị trí (Tầng)</label>
+                <select name="floor" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white transition-all">
+                    <option value="">Tất cả</option>
+                    {% for f in floors %}
+                    <option value="{{ f }}" {% if floor_filter == f|stringformat:"i" %}selected{% endif %}>Tầng {{ f }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Trang thiết bị (2 cols) -->
+            <div class="lg:col-span-2 space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700">Trang thiết bị</label>
+                <select name="equipment" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white transition-all">
+                    <option value="">Tất cả</option>
+                    <option value="Máy chiếu" {% if equipment_filter == 'Máy chiếu' %}selected{% endif %}>Máy chiếu</option>
+                    <option value="Điều hòa" {% if equipment_filter == 'Điều hòa' %}selected{% endif %}>Điều hòa</option>
+                    <option value="PC" {% if equipment_filter == 'PC' %}selected{% endif %}>Máy tính (PC)</option>
+                    <option value="Bảng tương tác" {% if equipment_filter == 'Bảng tương tác' %}selected{% endif %}>Bảng tương tác</option>
+                </select>
+            </div>
+
+            <!-- Nút Lọc (2 cols) -->
+            <div class="lg:col-span-2 flex items-center space-x-2">
+                <button type="submit" class="w-full py-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold rounded-xl shadow-2xs flex items-center justify-center space-x-1.5 transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+                    <span>Lọc</span>
+                </button>
+                {% if search_query or capacity_filter or floor_filter or equipment_filter %}
+                <a href="{% url 'rooms_directory' %}" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-semibold">✕</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <!-- Room Cards Grid (4 columns on large screens - Exact Stitch Design) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {% for item in rooms_data %}
+        <div class="bg-white rounded-3xl p-5 border shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4
+            {% if item.room.status == 'maintenance' %}
+                border-red-300 ring-2 ring-red-400/20 bg-gradient-to-b from-white to-red-50/20
+            {% else %}
+                border-slate-200/90
+            {% endif %}">
+            
+            <div class="space-y-3">
+                <!-- Card Header: Name + Status Badge -->
+                <div class="flex items-start justify-between">
+                    <div>
+                        <h2 class="text-base font-extrabold text-slate-900 tracking-tight">{{ item.room.name }}</h2>
+                        <p class="text-xs text-slate-400 flex items-center mt-0.5">
+                            <span class="mr-1">📍</span> {{ item.room.building }} - Tầng {{ item.room.floor }}
+                        </p>
+                    </div>
+                    {% if item.room.status == 'available' %}
+                    <span class="px-2.5 py-0.5 bg-emerald-50 text-emerald-700 text-[11px] font-bold rounded-full">
+                        • Sẵn sàng
+                    </span>
+                    {% elif item.room.status == 'maintenance' %}
+                    <span class="px-2.5 py-0.5 bg-red-50 text-red-700 text-[11px] font-bold rounded-full flex items-center">
+                        <span class="mr-1">⚠</span> Đang bảo trì
+                    </span>
+                    {% else %}
+                    <span class="px-2.5 py-0.5 bg-slate-100 text-slate-600 text-[11px] font-bold rounded-full">
+                        Ngưng dùng
+                    </span>
+                    {% endif %}
+                </div>
+
+                <!-- Info: Capacity & Equipment -->
+                <div class="text-xs space-y-1.5 text-slate-600 pt-2 border-t border-slate-100">
+                    <p class="flex items-center font-medium">
+                        <span class="text-slate-400 mr-1.5">👥</span> {{ item.room.capacity }} chỗ
+                    </p>
+                    <p class="flex items-center text-slate-500 truncate" title="{{ item.room.equipment }}">
+                        <span class="text-slate-400 mr-1.5">🖥</span> {{ item.room.equipment }}
+                    </p>
+                </div>
+
+                <!-- Utilization Progress Bar -->
+                <div class="space-y-1.5 pt-1">
+                    <div class="flex justify-between text-[11px]">
+                        <span class="text-slate-500">Tình trạng sử dụng hôm nay</span>
+                        <span class="font-bold {% if item.utilization > 70 %}text-brand-700{% else %}text-slate-700{% endif %}">
+                            {{ item.utilization }}%
+                        </span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                        <div class="h-1.5 rounded-full {% if item.room.status == 'maintenance' %}bg-slate-300{% elif item.utilization > 70 %}bg-brand-700{% else %}bg-brand-500{% endif %}" 
+                             style="width: {{ item.utilization }}%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Bottom Actions Row (Stitch Icons) -->
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                {% if item.room.status == 'maintenance' %}
+                    {% if is_admin_or_staff %}
+                    <form method="POST" action="{% url 'toggle_room_maintenance' item.room.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="text-xs font-bold text-brand-700 hover:text-brand-900 transition-colors">
+                            Hoàn tất bảo trì
+                        </button>
+                    </form>
+                    {% else %}
+                    <span class="text-xs text-red-600 font-semibold">Tạm ngưng phục vụ</span>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'booking_page' %}?search_room={{ item.room.name }}" 
+                       class="text-xs font-semibold text-brand-700 hover:text-brand-900">
+                        Đặt lịch →
+                    </a>
+                {% endif %}
+
+                <!-- Admin Action Icons (Edit, Maintenance, Disable) -->
+                {% if is_admin_or_staff %}
+                <div class="flex items-center space-x-1">
+                    <form method="POST" action="{% url 'toggle_room_maintenance' item.room.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="p-1.5 text-slate-400 hover:text-amber-600 rounded-lg transition-colors" title="Bật/Tắt bảo trì">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.07a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091.491.077 1.004-.042 1.488"/></svg>
+                        </button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full bg-white rounded-3xl p-16 text-center border border-slate-200/80 space-y-3">
+            <p class="font-bold text-slate-700 text-sm">Không tìm thấy phòng học nào phù hợp.</p>
+            <p class="text-xs text-slate-400">Vui lòng thử lại với từ khóa hoặc bộ lọc khác.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination (Stitch UI) -->
+    <div class="flex items-center justify-center space-x-1.5 pt-4">
+        <button class="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-50">‹</button>
+        <button class="px-3 py-1.5 bg-brand-700 text-white rounded-xl text-xs font-bold shadow-xs">1</button>
+        <button class="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50">2</button>
+        <button class="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50">3</button>
+        <span class="px-2 text-slate-400 text-xs">...</span>
+        <button class="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50">›</button>
+    </div>
+
+    <!-- ADD ROOM MODAL (Admin only) -->
+    {% if is_admin_or_staff %}
+    <div x-show="addRoomModal" x-cloak class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4">
+        <div @click="addRoomModal = false" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+        <div class="relative bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-7 space-y-5 z-10 border border-slate-100">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-base font-bold text-slate-900">+ Thêm phòng học mới</h3>
+                <button @click="addRoomModal = false" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+            </div>
+
+            <form method="POST" action="{% url 'add_room' %}" class="space-y-4">
+                {% csrf_token %}
+                
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-slate-700">Tên phòng *</label>
+                    <input type="text" name="name" required placeholder="VD: A302, Phòng Lab 2..." 
+                           class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white">
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-700">Dãy nhà</label>
+                        <input type="text" name="building" value="Dãy A" required 
+                               class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-700">Tầng</label>
+                        <input type="number" name="floor" value="1" min="1" max="5" required 
+                               class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-700">Sức chứa</label>
+                        <input type="number" name="capacity" value="40" min="10" max="300" required 
+                               class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white">
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-slate-700">Trang thiết bị</label>
+                    <input type="text" name="equipment" value="Máy chiếu, Điều hòa, Bảng từ" 
+                           class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white">
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-slate-700">Mô tả / Ghi chú</label>
+                    <textarea name="description" rows="2" placeholder="Ghi chú về cơ sở vật chất phòng..." 
+                              class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end space-x-3 pt-3 border-t border-slate-100">
+                    <button type="button" @click="addRoomModal = false" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800">Hủy</button>
+                    <button type="submit" class="px-5 py-2 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold rounded-xl shadow-xs">
+                        Lưu phòng học
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

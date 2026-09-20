@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Báo cáo Lịch Đặt Phòng - THPT Tuy Phong</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { font-size: 11pt; }
+        }
+    </style>
+</head>
+<body class="bg-white p-8 font-sans text-slate-900">
+    <div class="max-w-5xl mx-auto space-y-6">
+        
+        <!-- Header -->
+        <div class="flex justify-between items-start border-b pb-6">
+            <div>
+                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">SỞ GD&ĐT TỈNH BÌNH THUẬN</h2>
+                <h1 class="text-lg font-extrabold text-slate-900">TRƯỜNG THPT TUY PHONG</h1>
+                <p class="text-xs text-slate-500">Hệ thống điều phối phòng học thông minh EduRoom</p>
+            </div>
+            <div class="text-right">
+                <button onclick="window.print()" class="no-print px-4 py-2 bg-indigo-600 text-white rounded-lg text-xs font-bold hover:bg-indigo-700 shadow-md">
+                    🖨 In Báo Cáo / Lưu PDF
+                </button>
+                <p class="text-xs text-slate-400 mt-1">Thời gian in: {{ printed_at|date:"d/m/Y H:i" }}</p>
+            </div>
+        </div>
+
+        <!-- Title -->
+        <div class="text-center space-y-1">
+            <h2 class="text-xl font-bold uppercase tracking-tight text-slate-900">
+                BÁO CÁO LỊCH SỬ DỤNG PHÒNG HỌC
+            </h2>
+            <p class="text-sm text-slate-600">
+                Từ ngày {{ start_of_week|date:"d/m/Y" }} đến ngày {{ end_of_week|date:"d/m/Y" }}
+            </p>
+        </div>
+
+        <!-- Table -->
+        <table class="w-full border-collapse border border-slate-300 text-xs">
+            <thead>
+                <tr class="bg-slate-100 border-b border-slate-300 font-bold">
+                    <th class="border border-slate-300 p-2.5 text-center w-10">STT</th>
+                    <th class="border border-slate-300 p-2.5 text-center">Ngày dạy</th>
+                    <th class="border border-slate-300 p-2.5 text-left">Phòng</th>
+                    <th class="border border-slate-300 p-2.5 text-center">Tiết học</th>
+                    <th class="border border-slate-300 p-2.5 text-left">Giáo viên</th>
+                    <th class="border border-slate-300 p-2.5 text-left">Môn / Mục đích</th>
+                    <th class="border border-slate-300 p-2.5 text-center">Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr class="border-b border-slate-200">
+                    <td class="border border-slate-300 p-2 text-center">{{ forloop.counter }}</td>
+                    <td class="border border-slate-300 p-2 text-center">{{ b.date|date:"d/m/Y" }}</td>
+                    <td class="border border-slate-300 p-2 font-bold">{{ b.room.name }}</td>
+                    <td class="border border-slate-300 p-2 text-center">Tiết {{ b.session_period_display }} ({{ b.session_display }})</td>
+                    <td class="border border-slate-300 p-2">{{ b.teacher.get_full_name|default:b.teacher.username }}</td>
+                    <td class="border border-slate-300 p-2">{{ b.subject|default:"Giảng dạy" }} {% if b.class_name %}(Lớp {{ b.class_name }}){% endif %}</td>
+                    <td class="border border-slate-300 p-2 text-center">{{ b.get_status_display }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="p-6 text-center text-slate-400">Không có dữ liệu trong tuần này.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Signatures -->
+        <div class="grid grid-cols-2 pt-8 text-center text-xs">
+            <div class="space-y-12">
+                <p class="font-bold uppercase">Người Lập Báo Cáo</p>
+                <p class="font-semibold">{{ user.get_full_name|default:user.username }}</p>
+            </div>
+            <div class="space-y-12">
+                <p class="font-bold uppercase">Ban Giám Hiệu / Ban Giáo Vụ Duyệt</p>
+                <p class="italic text-slate-400">(Ký và ghi rõ họ tên)</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
