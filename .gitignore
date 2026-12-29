@@ -38,3 +38,9 @@ desktop.ini
 
 # Logs
 *.log
+
+node_modules/
+.next/
+out/
+.pytest_cache/
+*.dump

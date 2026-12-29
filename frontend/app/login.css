@@ -1,0 +1,115 @@
+.login {
+  --accent: #285eea;
+  --ink: #182842;
+  --sub: #65758d;
+  color: var(--ink);
+  font-size: 14px;
+  letter-spacing: normal;
+  display: grid;
+  grid-template-columns: 52% 48%;
+  min-height: 100dvh;
+  background: white;
+}
+.login .brand {
+  font-size: 24px;
+  letter-spacing: -0.9px;
+  color: white;
+}
+.login .brand svg {
+  width: 37px;
+  height: 37px;
+  color: #80b5ff;
+}
+.login svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.85;
+}
+.cover {
+  background: linear-gradient(145deg, #1643bd, #407cf6 58%, #87c2ff);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  padding: 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 50px;
+}
+.cover div {
+  text-align: center;
+  margin: 7% 0 auto;
+}
+.cover h1 {
+  font-size: clamp(28px, 3.1vw, 54px);
+  letter-spacing: -1.6px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.cover p {
+  color: #e0edff;
+  font-size: 18px;
+  margin-top: 14px;
+}
+.cover img {
+  width: 117%;
+  margin: 0 -8.5% -8.5%;
+}
+.login form {
+  width: min(400px, 84%);
+  margin: auto;
+  padding: 50px 0;
+}
+.login form .brand {
+  display: none;
+}
+.login h2 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.9px;
+}
+.login form p {
+  margin: 12px 0 34px;
+}
+.login label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 18px 0 0;
+}
+.login .entry {
+  border-color: #d6dfea;
+  border-radius: 10px;
+  margin-top: 9px;
+  padding: 13px 14px;
+  font-size: 14px;
+  gap: 10px;
+}
+.login .btn {
+  width: 100%;
+  margin-top: 26px;
+  padding: 13px;
+  font-size: 14px;
+  border-radius: 9px;
+}
+.login .btn:hover:enabled {
+  background: #204fcb;
+}
+.login small {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 12px;
+}
+@media (max-width: 1050px) {
+  .login {
+    display: flex;
+  }
+  .cover {
+    display: none;
+  }
+  .login form .brand {
+    display: flex;
+    color: var(--accent);
+    margin-bottom: 40px;
+  }
+}

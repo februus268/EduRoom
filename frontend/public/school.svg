@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+<defs>
+<pattern id="windows" width="58" height="65" patternUnits="userSpaceOnUse" y="3"><rect width="58" height="65" fill="#e0edff"/><path fill="#719bee" d="M9 10h39v39H9z"/><path fill="#3763c6" d="M9 10h39v6H15v33H9z"/><path stroke="white" stroke-width="3" d="M28 10v39M9 24h39"/><path stroke="#fff" stroke-width="10" d="M0 60h58"/></pattern>
+<g id="tree"><path fill="#1aa8a7" d="M-43 0Q-40-110 0-120Q39-110 44 0Q44 43 0 43Q-44 43-43 0"/><path stroke="#174291" stroke-width="6" fill="none" d="M0 96V-66M0-20l22-24M0 0l-23-24"/></g>
+<path id="cloud" d="M0 0Q0-19 23-19Q52-78 94-30Q129-35 132 0" fill="#fff" opacity=".65"/>
+</defs>
+<circle cx="565" cy="131" r="68" fill="#ffd37c"/>
+<use href="#cloud" x="63" y="120"/><use href="#cloud" x="583" y="162"/><use href="#cloud" transform="translate(203 58) scale(.6)"/>
+<path fill="#709bff" d="M0 295Q130 155 290 269T800 226V480H0"/>
+<path fill="#224ab4" d="M43 261l46-54h621l48 54z"/>
+<path fill="url(#windows)" d="M67 259h665v193H67z"/>
+<path stroke="#fff" stroke-width="7" d="M400 71v97"/>
+<path fill="#f34d57" d="M400 66q27-12 67 2v43q-35-14-67-3"/>
+<path fill="#ffe065" d="M432 74l4 10h11l-9 7 4 10-10-6-9 6 3-10-9-7h12"/>
+<path fill="#fff" d="M279 452V220l121-74 121 74v232"/>
+<path stroke="#2148b1" stroke-width="16" fill="none" d="M253 232l147-91 147 91"/>
+<circle cx="400" cy="228" r="37" fill="#f1f6ff" stroke="#4e80e9" stroke-width="9"/><path stroke="#174291" stroke-width="5" fill="none" d="M400 207v21l16 9"/>
+<path fill="#bed6ff" d="M298 290h204v162H298z"/><path fill="#2957b7" d="M319 313h162v139H319z"/>
+<path stroke="#fff" stroke-width="13" d="M342 300v152m116-152v152m-58-152v152"/>
+<path stroke="#477cef" stroke-width="16" d="M266 295h268"/>
+<path stroke="#b8d3ff" stroke-width="17" d="M265 445h270m-284 16h298"/>
+<use href="#tree" x="79" y="358"/><use href="#tree" transform="translate(146 393) scale(.71)"/><use href="#tree" x="688" y="355"/><use href="#tree" transform="translate(756 397) scale(.72)"/>
+<path fill="#153d9a" d="M0 432q36-61 88-8 68-42 109 3 43-9 55 53H0zm800-7q-45-68-120 0-61-49-96 8-29 0-39 47h255z"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="295" height="48" viewBox="0 0 295 48" role="group" aria-label="Toàn bộ màn hình điện thoại">
+  <a href="../mobile.png" aria-label="Toàn bộ màn hình điện thoại">
+    <rect width="100%" height="100%" fill="transparent"/>
+    <rect x="2.5" y="3.5" width="290" height="41" rx="11" fill="#eff5ff" stroke="#c8dbfc"/>
+    <g transform="translate(16 14) scale(.8333)" fill="none" stroke="#204999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M11 19h2"/>
+    </g>
+    <text x="150.5" y="29" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#204999">Toàn bộ màn hình điện thoại</text>
+    <path d="M266 29l10-10m-9 0h9v9" fill="none" stroke="#204999" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </a>
+</svg>

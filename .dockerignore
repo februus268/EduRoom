@@ -1,0 +1,7 @@
+*
+!backend/
+!frontend/
+**/__pycache__
+frontend/node_modules
+frontend/out
+frontend/.next
