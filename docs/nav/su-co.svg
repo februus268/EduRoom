@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="153" height="48" viewBox="0 0 153 48" role="group" aria-label="Xử lý sự cố">
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="48" viewBox="0 0 166 48" role="group" aria-label="Xử lý sự cố">
   <a href="../../docs/van-hanh.md#su-co" aria-label="Xử lý sự cố">
     <rect width="100%" height="100%" fill="transparent"/>
-    <rect x="2.5" y="3.5" width="148" height="41" rx="11" fill="#eff5ff" stroke="#c8dbfc"/>
-    <g transform="translate(17 14) scale(.8333)" fill="none" stroke="#204999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="3.5" width="161" height="41" rx="11" fill="#eff5ff" stroke="#c8dbfc"/>
+    <g transform="translate(13 15) scale(.75)" fill="none" stroke="#204999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4.8 2.4Q12 12.5 12 14m0 3h.01"/>
     </g>
-    <text x="46" y="29" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" fill="#204999">Xử lý sự cố</text>
+    <text x="50%" y="50%" dy=".35em" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" fill="#204999">Xử lý sự cố</text>
+    <path d="M141 19l5 5-5 5" fill="none" stroke="#204999" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </a>
 </svg>

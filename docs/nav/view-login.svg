@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="202" height="48" viewBox="0 0 202 48" role="group" aria-label="Trang đăng nhập">
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="48" viewBox="0 0 206 48" role="group" aria-label="Trang đăng nhập">
   <a href="../login.png" aria-label="Trang đăng nhập">
     <rect width="100%" height="100%" fill="transparent"/>
-    <rect x="2.5" y="3.5" width="197" height="41" rx="11" fill="#eff5ff" stroke="#c8dbfc"/>
-    <g transform="translate(16 14) scale(.8333)" fill="none" stroke="#204999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="3.5" width="201" height="41" rx="11" fill="#eff5ff" stroke="#c8dbfc"/>
+    <g transform="translate(13 15) scale(.75)" fill="none" stroke="#204999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h13m-5-5 5 5-5 5"/>
     </g>
-    <text x="104" y="29" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#204999">Trang đăng nhập</text>
-    <path d="M173 29l10-10m-9 0h9v9" fill="none" stroke="#204999" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="50%" y="50%" dy=".35em" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#204999">Trang đăng nhập</text>
+    <path d="M179 29l10-10m-9 0h9v9" fill="none" stroke="#204999" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   </a>
 </svg>

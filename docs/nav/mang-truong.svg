@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="231" height="48" viewBox="0 0 231 48" role="group" aria-label="Kết nối mạng trường">
+<svg xmlns="http://www.w3.org/2000/svg" width="244" height="48" viewBox="0 0 244 48" role="group" aria-label="Kết nối mạng trường">
   <a href="../../README.md#mang-truong" aria-label="Kết nối mạng trường">
     <rect width="100%" height="100%" fill="transparent"/>
-    <rect x="2.5" y="3.5" width="226" height="41" rx="11" fill="#eff5ff" stroke="#c8dbfc"/>
-    <g transform="translate(17 14) scale(.8333)" fill="none" stroke="#204999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="3.5" width="239" height="41" rx="11" fill="#eff5ff" stroke="#c8dbfc"/>
+    <g transform="translate(13 15) scale(.75)" fill="none" stroke="#204999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="8" y="2" width="8" height="6" rx="1.5"/><rect x="2" y="16" width="7" height="6" rx="1.5"/><rect x="15" y="16" width="7" height="6" rx="1.5"/><path d="M12 8v4m-6.5 4v-4h13v4"/>
     </g>
-    <text x="46" y="29" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" fill="#204999">Kết nối mạng trường</text>
+    <text x="50%" y="50%" dy=".35em" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" fill="#204999">Kết nối mạng trường</text>
+    <path d="M219 19l5 5-5 5" fill="none" stroke="#204999" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </a>
 </svg>

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="104" height="30" viewBox="0 0 104 30" role="img" aria-label="React 19">
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="30" viewBox="0 0 118 30" role="img" aria-label="React 19">
   <rect width="100%" height="30" rx="7" fill="#096582"/>
-  <g stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" fill="none"><circle cx="15" cy="15" r="1.4" fill="white"/><ellipse cx="15" cy="15" rx="11" ry="4" transform="rotate(0 15 15)"/><ellipse cx="15" cy="15" rx="11" ry="4" transform="rotate(60 15 15)"/><ellipse cx="15" cy="15" rx="11" ry="4" transform="rotate(120 15 15)"/></g>
-  <text x="32" y="20" font-family="Arial,DejaVu Sans,sans-serif" font-size="13" font-weight="bold" fill="white">React 19</text>
+  <g transform="translate(1 3) scale(.8)" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" fill="none"><circle cx="15" cy="15" r="1.4" fill="white"/><ellipse cx="15" cy="15" rx="11" ry="4" transform="rotate(0 15 15)"/><ellipse cx="15" cy="15" rx="11" ry="4" transform="rotate(60 15 15)"/><ellipse cx="15" cy="15" rx="11" ry="4" transform="rotate(120 15 15)"/></g>
+  <text x="50%" y="50%" dy=".35em" text-anchor="middle" font-family="Arial,DejaVu Sans,sans-serif" font-size="13" font-weight="bold" fill="white">React 19</text>
 </svg>
